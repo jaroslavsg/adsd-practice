@@ -15,7 +15,7 @@
             </value>
         </assignmentItems>
     </assignments>
-    <description>Keeps Open in step with Actual Return Date so lists can filter open loans.</description>
+    <description>Keeps Open in step with Actual Return Date so lists can filter open loans. Entry condition: runs only when Open disagrees with Actual Return Date (Open differs from &quot;date is blank&quot;), on create and update.</description>
     <environments>Default</environments>
     <formulas>
         <description>True while the loan has no Actual Return Date.</description>
@@ -44,6 +44,7 @@
         <connector>
             <targetReference>Set_Open_Flag</targetReference>
         </connector>
+        <filterFormula>{!$Record.Is_Open__c} &lt;&gt; ISBLANK({!$Record.Actual_Return_Date__c})</filterFormula>
         <object>Equipment_Loan__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
