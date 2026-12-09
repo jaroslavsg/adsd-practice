@@ -1,0 +1,63 @@
+{
+  "enabledPlugins": {
+    "sf-adsd@sf-adsd": true,
+    "salesforce-development@salesforce": true,
+    "salesforce-code-quality@salesforce": true,
+    "experience-lwc@salesforce": true
+  },
+  "extraKnownMarketplaces": {
+    "sf-adsd": {
+      "source": {
+        "source": "github",
+        "repo": "jaroslavsg/sf-adsd-plugin"
+      }
+    },
+    "salesforce": {
+      "source": {
+        "source": "github",
+        "repo": "forcedotcom/sf-skills"
+      }
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(sf-adsd *)",
+      "Bash(sf --version)",
+      "Bash(sf org list*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git switch run/*)",
+      "Bash(git push origin run/*)",
+      "Bash(git push -u origin run/*)",
+      "Bash(gh pr create*)",
+      "Bash(gh pr view*)",
+      "Bash(gh auth status*)",
+      "Bash(jq *)",
+      "Bash(npm test*)",
+      "Bash(npx jest*)",
+      "mcp__plugin_sf-adsd_atlassian",
+      "mcp__atlassian",
+      "Bash(sf * --target-org practice-org)",
+      "Bash(sf * --target-org practice-org *)",
+      "Bash(sf * --target-org=practice-org)",
+      "Bash(sf * --target-org=practice-org *)",
+      "Bash(sf * -o practice-org)",
+      "Bash(sf * -o practice-org *)"
+    ],
+    "deny": [
+      "Bash(git push*main*)",
+      "Bash(git push*master*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(sf org delete*)",
+      "Bash(sf project deploy quick*)",
+      "Bash(sf project delete*)",
+      "Bash(gh pr merge*)"
+    ]
+  }
+}

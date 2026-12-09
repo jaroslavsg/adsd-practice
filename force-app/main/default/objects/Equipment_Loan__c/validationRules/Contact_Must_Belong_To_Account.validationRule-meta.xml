@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_Must_Belong_To_Account</fullName>
+    <active>true</active>
+    <description>The loan&apos;s Contact must belong to its Account; a Contact with no Account fails. Fires only on new loans or when Contact or Account changes, so a loan whose Contact later moves Account can still be edited.</description>
+    <errorConditionFormula>AND(
+    OR(ISNEW(), ISCHANGED(Contact__c), ISCHANGED(Account__c)),
+    NOT(ISBLANK(Contact__c)),
+    NOT(ISBLANK(Account__c)),
+    CASESAFEID(Contact__r.AccountId) &lt;&gt; CASESAFEID(Account__c)
+)</errorConditionFormula>
+    <errorDisplayField>Contact__c</errorDisplayField>
+    <errorMessage>The Contact must belong to the loan&apos;s Account.</errorMessage>
+</ValidationRule>

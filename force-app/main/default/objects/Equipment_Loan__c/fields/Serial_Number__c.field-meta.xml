@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Serial_Number__c</fullName>
+    <description>Optional serial number that identifies the lent unit when it is known. Not unique: the same unit can appear on several loans over time.</description>
+    <inlineHelpText>Optional. The serial number printed on the item.</inlineHelpText>
+    <label>Serial Number</label>
+    <length>100</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

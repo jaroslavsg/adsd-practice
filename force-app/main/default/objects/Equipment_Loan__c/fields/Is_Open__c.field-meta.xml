@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Open__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Set automatically by the Flow Equipment_Loan_Before_Save_Set_Open_Flag from Actual Return Date. Do not edit.</description>
+    <inlineHelpText>Checked while the item is still with the customer. Set automatically.</inlineHelpText>
+    <label>Open</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

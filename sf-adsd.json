@@ -1,0 +1,7 @@
+{
+  "orgAlias": "practice-org",
+  "deployCheckOrgAlias": "",
+  "jira": { "site": "jira-aisf.atlassian.net", "projectKey": "ADSD" },
+  "confluence": { "spaceKey": "ADSD" },
+  "git": { "branch": "run/practice-1" }
+}
