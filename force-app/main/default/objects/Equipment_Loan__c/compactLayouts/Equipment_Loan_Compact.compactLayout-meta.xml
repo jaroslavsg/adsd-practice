@@ -5,5 +5,6 @@
     <fields>Account__c</fields>
     <fields>Contact__c</fields>
     <fields>Expected_Return_Date__c</fields>
+    <fields>Is_Overdue__c</fields>
     <label>Equipment Loan Compact</label>
 </CompactLayout>

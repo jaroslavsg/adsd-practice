@@ -8,6 +8,7 @@
     <columns>Contact__c</columns>
     <columns>Expected_Return_Date__c</columns>
     <columns>Actual_Return_Date__c</columns>
+    <columns>Is_Overdue__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>Is_Open__c</field>

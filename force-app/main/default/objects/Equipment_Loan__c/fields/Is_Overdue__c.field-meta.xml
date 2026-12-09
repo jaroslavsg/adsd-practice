@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Overdue__c</fullName>
+    <description>Checked when the loan is open and its expected return date is before today. Calculated when read, so it changes with the date without edits.</description>
+    <formula><![CDATA[AND(ISBLANK(Actual_Return_Date__c), Expected_Return_Date__c < TODAY())]]></formula>
+    <inlineHelpText>Checked when the item is past its expected return date and not yet returned.</inlineHelpText>
+    <label>Overdue</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
