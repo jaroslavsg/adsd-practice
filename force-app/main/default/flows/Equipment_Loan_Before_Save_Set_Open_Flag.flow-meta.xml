@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description>Sets Open from Actual Return Date: checked while the date is empty, unchecked once it is filled in.</description>
+        <name>Set_Open_Flag</name>
+        <label>Set Open Flag</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Is_Open__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>IsOpenFormula</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Keeps Open in step with Actual Return Date so lists can filter open loans.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>True while the loan has no Actual Return Date.</description>
+        <name>IsOpenFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>ISBLANK({!$Record.Actual_Return_Date__c})</expression>
+    </formulas>
+    <interviewLabel>Equipment Loan Before Save Set Open Flag {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Equipment Loan Before Save Set Open Flag</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Open_Flag</targetReference>
+        </connector>
+        <object>Equipment_Loan__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

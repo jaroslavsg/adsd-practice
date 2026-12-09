@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Actual_Return_Date__c</fullName>
+    <description>The date the lent item came back. Filling it in marks the loan returned; clearing it reopens the loan. The Flow Equipment_Loan_Before_Save_Set_Open_Flag sets Open from this field.</description>
+    <inlineHelpText>Enter the date the item came back. Leave empty while the item is still with the customer. Clear it to reopen the loan.</inlineHelpText>
+    <label>Actual Return Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

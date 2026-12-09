@@ -7,6 +7,7 @@
     <columns>Account__c</columns>
     <columns>Contact__c</columns>
     <columns>Expected_Return_Date__c</columns>
+    <columns>Actual_Return_Date__c</columns>
     <filterScope>Everything</filterScope>
     <label>All</label>
 </ListView>
