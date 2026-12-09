@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Item_Name__c</fullName>
+    <description>Name of the lent item, typed by the operations team.</description>
+    <inlineHelpText>Enter the item as the customer and the operations team know it, for example &apos;Demo laptop Dell 5540&apos;.</inlineHelpText>
+    <label>Item Name</label>
+    <length>255</length>
+    <required>true</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

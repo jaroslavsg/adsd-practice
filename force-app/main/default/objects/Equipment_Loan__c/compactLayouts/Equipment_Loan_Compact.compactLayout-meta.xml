@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Equipment_Loan_Compact</fullName>
+    <fields>Item_Name__c</fields>
+    <fields>Account__c</fields>
+    <fields>Contact__c</fields>
+    <fields>Expected_Return_Date__c</fields>
+    <label>Equipment Loan Compact</label>
+</CompactLayout>
