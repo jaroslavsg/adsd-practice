@@ -1,0 +1,15 @@
+<messaging:emailTemplate subject="Your upgrade request {!relatedTo.Name} has been received" recipientType="Contact" relatedToType="Booking_Upgrade_Request__c" language="en_US">
+<messaging:plainTextEmailBody >
+Dear {!recipient.Name},
+
+Thank you for your request to upgrade your booking. We have received it and will send you a quote soon.
+
+Experience: {!relatedTo.Booking__r.Session__r.Experience__r.Name}
+Session date: <apex:outputText value="{0,date,d MMMM yyyy}"><apex:param value="{!relatedTo.Booking__r.Session__r.Date__c}"/></apex:outputText>
+Requested package: {!relatedTo.Requested_Package__r.Name}
+Request number: {!relatedTo.Name}
+
+Kind regards,
+The Coral Cloud Resorts upgrade team
+</messaging:plainTextEmailBody>
+</messaging:emailTemplate>
