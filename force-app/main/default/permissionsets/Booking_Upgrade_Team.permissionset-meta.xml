@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>Booking_Upgrades</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <classAccesses>
+        <apexClass>BookingUpgradeEmailAction</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>BookingUpgradeQuoteExpiry</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Booking upgrade team: read, create and edit packages and upgrade requests (no delete); read the booking and session fields the upgrade uses. Copied and stamped fields are read-only.</description>
     <fieldPermissions>
         <editable>0</editable>
@@ -131,6 +143,10 @@
         <field>Session__c.Upgraded_Guests__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>Booking_Screen_Request_Upgrade</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Booking Upgrade Team</label>
     <objectPermissions>
@@ -193,4 +209,12 @@
         <viewAllFields>false</viewAllFields>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
+    <tabSettings>
+        <tab>Booking_Upgrade_Request__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>Experience_Package__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
 </PermissionSet>
