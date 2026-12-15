@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description>Stamps the completion date and the booking total before and after the upgrade.</description>
+        <name>Stamp_Completion</name>
+        <label>Stamp Completion</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Completed_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Previous_Total_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Booking.Total_Price__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.New_Total_Price__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NewTotalPrice</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Before-save Flow on the upgrade request. When the status changes to Completed it sets Completed_Date__c to now, Previous_Total_Price__c to the booking's Total_Price__c and New_Total_Price__c to the previous total plus the extra cost, worked out from the copied prices and guests (before-save Flows cannot read formula fields or relationships, so the booking total is read with Get Records).</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Booking total before the upgrade plus the agreed extra cost.</description>
+        <name>NewTotalPrice</name>
+        <dataType>Currency</dataType>
+        <scale>2</scale>
+        <expression>BLANKVALUE({!Get_Booking.Total_Price__c}, 0) + ({!$Record.Upgraded_Price_Per_Guest__c} - {!$Record.Current_Price_Per_Guest__c}) * {!$Record.Number_of_Guests__c}</expression>
+    </formulas>
+    <interviewLabel>Booking Upgrade Request Before Save Stamp Completion {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Booking Upgrade Request Before Save Stamp Completion</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Reads the booking to get its current Total_Price__c (a before-save Flow cannot traverse the relationship).</description>
+        <name>Get_Booking</name>
+        <label>Get Booking</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Stamp_Completion</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Booking__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Booking__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Total_Price__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Booking</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </filters>
+        <object>Booking_Upgrade_Request__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>40</triggerOrder>
+</Flow>
