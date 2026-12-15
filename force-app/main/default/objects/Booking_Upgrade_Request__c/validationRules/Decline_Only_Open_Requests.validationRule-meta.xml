@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Decline_Only_Open_Requests</fullName>
+    <active>true</active>
+    <description>Only an open request (New, Quoted or Confirmed) can be declined. A Completed request cannot become Declined, and the reason of a request that is already Declined cannot be rewritten.</description>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  ISPICKVAL(Status__c, &quot;Declined&quot;),
+  OR(
+    ISPICKVAL(PRIORVALUE(Status__c), &quot;Completed&quot;),
+    AND(
+      ISPICKVAL(PRIORVALUE(Status__c), &quot;Declined&quot;),
+      ISCHANGED(Decline_Reason__c)
+    )
+  )
+)</errorConditionFormula>
+    <errorMessage>Only a New, Quoted or Confirmed request can be declined.</errorMessage>
+</ValidationRule>
