@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Upgrade_Request_Compact</fullName>
+    <fields>Name</fields>
+    <fields>Booking__c</fields>
+    <fields>Guest__c</fields>
+    <fields>Requested_Package__c</fields>
+    <fields>Status__c</fields>
+    <label>Upgrade Request Compact</label>
+</CompactLayout>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Booking_Upgrade_Request__c</entityName>
+    <fieldName>Status__c</fieldName>
+    <masterLabel>Booking Upgrade Request Status</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Requested_Package__c</fieldNames>
+        <info>Review the request and send the guest a quote.</info>
+        <picklistValueName>New</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Response_Deadline__c</fieldNames>
+        <info>Wait for the guest to answer before the response deadline.</info>
+        <picklistValueName>Quoted</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Confirmed_Date__c</fieldNames>
+        <info>The guest confirmed. Complete the upgrade.</info>
+        <picklistValueName>Confirmed</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>New_Total_Price__c</fieldNames>
+        <info>The booking now has the upgraded package.</info>
+        <picklistValueName>Completed</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Decline_Reason__c</fieldNames>
+        <info>Record why the request was declined.</info>
+        <picklistValueName>Declined</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>
