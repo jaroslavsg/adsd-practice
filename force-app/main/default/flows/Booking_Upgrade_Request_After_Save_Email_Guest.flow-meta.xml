@@ -2,13 +2,16 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>68.0</apiVersion>
     <actionCalls>
-        <description>Sends the Booking_Upgrade_Received email to the guest. The action reports failures per row and never throws, so the save is not affected.</description>
+        <description>Queues the Booking_Upgrade_Received email to the guest; it is sent asynchronously. The action reports failures per row and never throws; the fault path only notes an unexpected fault, so the save is not affected.</description>
         <name>Send_Received_Email</name>
         <label>Send Received Email</label>
         <locationX>50</locationX>
         <locationY>650</locationY>
         <actionName>BookingUpgradeEmailAction</actionName>
         <actionType>apex</actionType>
+        <faultConnector>
+            <targetReference>Note_Received_Email_Fault</targetReference>
+        </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>requestId</name>
@@ -25,13 +28,16 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
-        <description>Sends the Booking_Upgrade_Quote email to the guest. The action reports failures per row and never throws, so the save is not affected.</description>
+        <description>Queues the Booking_Upgrade_Quote email to the guest; it is sent asynchronously. The action reports failures per row and never throws; the fault path only notes an unexpected fault, so the save is not affected.</description>
         <name>Send_Quote_Email</name>
         <label>Send Quote Email</label>
         <locationX>314</locationX>
         <locationY>650</locationY>
         <actionName>BookingUpgradeEmailAction</actionName>
         <actionType>apex</actionType>
+        <faultConnector>
+            <targetReference>Note_Quote_Email_Fault</targetReference>
+        </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>requestId</name>
@@ -48,13 +54,16 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
-        <description>Sends the Booking_Upgrade_Completed email to the guest. The action reports failures per row and never throws, so the save is not affected.</description>
+        <description>Queues the Booking_Upgrade_Completed email to the guest; it is sent asynchronously. The action reports failures per row and never throws; the fault path only notes an unexpected fault, so the save is not affected.</description>
         <name>Send_Completed_Email</name>
         <label>Send Completed Email</label>
         <locationX>578</locationX>
         <locationY>650</locationY>
         <actionName>BookingUpgradeEmailAction</actionName>
         <actionType>apex</actionType>
+        <faultConnector>
+            <targetReference>Note_Completed_Email_Fault</targetReference>
+        </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>requestId</name>
@@ -71,13 +80,16 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
-        <description>Sends the Booking_Upgrade_Declined email to the guest. The action reports failures per row and never throws, so the save is not affected.</description>
+        <description>Queues the Booking_Upgrade_Declined email to the guest; it is sent asynchronously. The action reports failures per row and never throws; the fault path only notes an unexpected fault, so the save is not affected.</description>
         <name>Send_Declined_Email</name>
         <label>Send Declined Email</label>
         <locationX>842</locationX>
         <locationY>650</locationY>
         <actionName>BookingUpgradeEmailAction</actionName>
         <actionType>apex</actionType>
+        <faultConnector>
+            <targetReference>Note_Declined_Email_Fault</targetReference>
+        </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>requestId</name>
@@ -93,6 +105,62 @@
         </inputParameters>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
+    <assignments>
+        <description>Keeps the fault message of the Received email action so that a failed email never stops the save.</description>
+        <name>Note_Received_Email_Fault</name>
+        <label>Note Received Email Fault</label>
+        <locationX>182</locationX>
+        <locationY>758</locationY>
+        <assignmentItems>
+            <assignToReference>emailFaultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Keeps the fault message of the Quote email action so that a failed email never stops the save.</description>
+        <name>Note_Quote_Email_Fault</name>
+        <label>Note Quote Email Fault</label>
+        <locationX>446</locationX>
+        <locationY>758</locationY>
+        <assignmentItems>
+            <assignToReference>emailFaultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Keeps the fault message of the Completed email action so that a failed email never stops the save.</description>
+        <name>Note_Completed_Email_Fault</name>
+        <label>Note Completed Email Fault</label>
+        <locationX>710</locationX>
+        <locationY>758</locationY>
+        <assignmentItems>
+            <assignToReference>emailFaultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Keeps the fault message of the Declined email action so that a failed email never stops the save.</description>
+        <name>Note_Declined_Email_Fault</name>
+        <label>Note Declined Email Fault</label>
+        <locationX>974</locationX>
+        <locationY>758</locationY>
+        <assignmentItems>
+            <assignToReference>emailFaultMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
     <decisions>
         <description>Picks the template: received on create, otherwise by the new status.</description>
         <name>Which_Email</name>
@@ -161,7 +229,7 @@
             <label>Declined</label>
         </rules>
     </decisions>
-    <description>Emails the guest's Contact when an upgrade request is created, or when its status changes to Quoted, Completed or Declined (including a decline by quote expiry). Calls BookingUpgradeEmailAction with the matching template. Failure to email never stops the save.</description>
+    <description>Emails the guest's Contact when an upgrade request is created, or when its status changes to Quoted, Completed or Declined (including a decline by quote expiry). Calls BookingUpgradeEmailAction with the matching template, which queues the email in an Apex Queueable (chosen over a Run Asynchronously path because Apex can cap each chunk by size and by the org's daily email capacity before rendering). Failure to email never stops the save.</description>
     <environments>Default</environments>
     <interviewLabel>Booking Upgrade Request After Save Email Guest {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Booking Upgrade Request After Save Email Guest</label>
@@ -192,4 +260,12 @@
     </start>
     <status>Active</status>
     <triggerOrder>100</triggerOrder>
+    <variables>
+        <description>Fault message of an email action that failed unexpectedly; the save goes on.</description>
+        <name>emailFaultMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
 </Flow>
