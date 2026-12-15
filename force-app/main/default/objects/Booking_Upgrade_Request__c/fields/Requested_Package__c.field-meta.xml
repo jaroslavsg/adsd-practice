@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requested_Package__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>The Upgraded package the guest asks for. Only active Upgraded packages are allowed.</description>
+    <inlineHelpText>Choose an active Upgraded package of the booking's Experience.</inlineHelpText>
+    <label>Requested Package</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Choose an active package of tier Upgraded.</errorMessage>
+        <filterItems>
+            <field>Experience_Package__c.Tier__c</field>
+            <operation>equals</operation>
+            <value>Upgraded</value>
+        </filterItems>
+        <filterItems>
+            <field>Experience_Package__c.Is_Active__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Experience_Package__c</referenceTo>
+    <relationshipLabel>Requests (Requested Package)</relationshipLabel>
+    <relationshipName>Requested_Package_Requests</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

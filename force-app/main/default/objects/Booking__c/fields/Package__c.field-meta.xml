@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Package__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Package after a completed upgrade; blank means Standard. Set only by completing an upgrade request.</description>
+    <inlineHelpText>Set when an upgrade is completed.</inlineHelpText>
+    <label>Package</label>
+    <referenceTo>Experience_Package__c</referenceTo>
+    <relationshipLabel>Bookings</relationshipLabel>
+    <relationshipName>Bookings</relationshipName>
+    <type>Lookup</type>
+</CustomField>

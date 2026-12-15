@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Upgraded__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set when an upgrade request is completed; drives the session roll-up and the already-upgraded rule.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Set when an upgrade is completed.</inlineHelpText>
+    <label>Upgraded</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Confirmed_By__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The user who recorded the guest's confirmation.</description>
+    <label>Confirmed By</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Confirmed Upgrade Requests</relationshipLabel>
+    <relationshipName>Confirmed_Upgrade_Requests</relationshipName>
+    <type>Lookup</type>
+</CustomField>

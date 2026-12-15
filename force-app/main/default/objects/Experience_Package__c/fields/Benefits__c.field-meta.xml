@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Benefits__c</fullName>
+    <description>Description of what the package includes; shown in the quote email.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Describe what the guest gets with this package.</inlineHelpText>
+    <label>Benefits</label>
+    <length>5000</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>6</visibleLines>
+</CustomField>
