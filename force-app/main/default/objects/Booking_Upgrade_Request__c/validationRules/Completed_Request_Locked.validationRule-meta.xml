@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Completed_Request_Locked</fullName>
+    <active>true</active>
+    <description>A Completed request cannot change its status or its copied guests and prices. Runs on updates of a request that was Completed.</description>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  ISPICKVAL(PRIORVALUE(Status__c), &quot;Completed&quot;),
+  OR(
+    ISCHANGED(Status__c),
+    ISCHANGED(Number_of_Guests__c),
+    ISCHANGED(Current_Price_Per_Guest__c),
+    ISCHANGED(Upgraded_Price_Per_Guest__c)
+  )
+)</errorConditionFormula>
+    <errorMessage>A completed upgrade request cannot be changed.</errorMessage>
+</ValidationRule>
