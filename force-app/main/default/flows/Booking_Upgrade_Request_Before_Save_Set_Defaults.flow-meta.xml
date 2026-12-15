@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <description>Uses the package recorded on the booking as the current package.</description>
+        <name>Use_Booking_Package</name>
+        <label>Use Booking Package</label>
+        <locationX>50</locationX>
+        <locationY>650</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Current_Package__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Booking.Package__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Guest_And_Owner</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Uses the Experience's active Standard package as the current package.</description>
+        <name>Use_Standard_Package</name>
+        <label>Use Standard Package</label>
+        <locationX>314</locationX>
+        <locationY>950</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Current_Package__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Standard_Package.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Guest_And_Owner</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Sets the guest from the booking's Contact and the owner to the shared queue.</description>
+        <name>Set_Guest_And_Owner</name>
+        <label>Set Guest And Owner</label>
+        <locationX>176</locationX>
+        <locationY>1250</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Guest__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Booking.Contact__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Queue.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <customErrors>
+        <description>Refuses the request when the Experience has no active Standard package to treat as the current package.</description>
+        <name>No_Standard_Package_Error</name>
+        <label>No Standard Package Error</label>
+        <locationX>578</locationX>
+        <locationY>1250</locationY>
+        <customErrorMessages>
+            <errorMessage>This Experience has no active Standard package, so the current package of the booking is unknown. Ask the upgrade team to set one up.</errorMessage>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>Does the booking record a package?</description>
+        <name>Booking_Has_Package</name>
+        <label>Booking Has Package</label>
+        <locationX>314</locationX>
+        <locationY>542</locationY>
+        <defaultConnector>
+            <targetReference>Get_Session</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Package</defaultConnectorLabel>
+        <rules>
+            <name>Has_Package</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Booking.Package__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Use_Booking_Package</targetReference>
+            </connector>
+            <label>Has Package</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Was an active Standard package found?</description>
+        <name>Standard_Package_Found</name>
+        <label>Standard Package Found</label>
+        <locationX>446</locationX>
+        <locationY>842</locationY>
+        <defaultConnector>
+            <targetReference>No_Standard_Package_Error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Standard_Package</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Use_Standard_Package</targetReference>
+            </connector>
+            <label>Found</label>
+        </rules>
+    </decisions>
+    <description>Sets the defaults of a new upgrade request: guest from the booking's Contact, current package (the booking's package, else the Experience's active Standard package), and owner = shared queue Booking_Upgrade_Queue (found by developer name). Entry condition: new requests that name a booking.</description>
+    <environments>Default</environments>
+    <interviewLabel>Booking Upgrade Request Before Save Set Defaults {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Booking Upgrade Request Before Save Set Defaults</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>The booking the request is for.</description>
+        <name>Get_Booking</name>
+        <label>Get Booking</label>
+        <locationX>314</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Queue</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Booking__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Booking__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>The shared upgrade queue, found by developer name.</description>
+        <name>Get_Queue</name>
+        <label>Get Queue</label>
+        <locationX>314</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Booking_Has_Package</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Booking_Upgrade_Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>The session of the booking, to find its Experience.</description>
+        <name>Get_Session</name>
+        <label>Get Session</label>
+        <locationX>446</locationX>
+        <locationY>650</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Standard_Package</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Booking.Session__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Session__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>The active Standard package of the session's Experience.</description>
+        <name>Get_Standard_Package</name>
+        <label>Get Standard Package</label>
+        <locationX>446</locationX>
+        <locationY>734</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Standard_Package_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Experience__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Session.Experience__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Tier__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Standard</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Is_Active__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Experience_Package__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Booking</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Booking__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Booking_Upgrade_Request__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>10</triggerOrder>
+</Flow>
