@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Confirm_Only_Quoted_Before_Deadline</fullName>
+    <active>true</active>
+    <description>A confirmation can be recorded only for a Quoted request, and only while its response deadline (quote date + 3 days) has not passed. Runs when the status is Confirmed on a new request or changes to Confirmed.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(Status__c, &quot;Confirmed&quot;),
+  OR(
+    ISNEW(),
+    AND(
+      ISCHANGED(Status__c),
+      OR(
+        NOT(ISPICKVAL(PRIORVALUE(Status__c), &quot;Quoted&quot;)),
+        Response_Deadline__c &lt; TODAY()
+      )
+    )
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>The guest&apos;s confirmation can be recorded only for a Quoted request whose response deadline has not passed.</errorMessage>
+</ValidationRule>
