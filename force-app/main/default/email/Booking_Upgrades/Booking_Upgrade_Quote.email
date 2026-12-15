@@ -1,0 +1,22 @@
+<messaging:emailTemplate subject="Your upgrade quote for request {!relatedTo.Name}" recipientType="Contact" relatedToType="Booking_Upgrade_Request__c" language="en_US">
+<messaging:plainTextEmailBody >
+Dear {!recipient.Name},
+
+Here is the quote for the upgrade of your booking.
+
+Experience: {!relatedTo.Booking__r.Session__r.Experience__r.Name}
+Session date: <apex:outputText value="{0,date,d MMMM yyyy}"><apex:param value="{!relatedTo.Booking__r.Session__r.Date__c}"/></apex:outputText>
+Package: {!relatedTo.Requested_Package__r.Name}
+
+What the package includes:
+{!relatedTo.Requested_Package__r.Benefits__c}
+
+Extra cost: <apex:outputText value="EUR {0,number,#,##0.00}"><apex:param value="{!relatedTo.Extra_Cost__c}"/></apex:outputText>
+Please reply by: <apex:outputText value="{0,date,d MMMM yyyy}"><apex:param value="{!relatedTo.Response_Deadline__c}"/></apex:outputText>
+
+If we do not hear from you by then, the quote expires.
+
+Kind regards,
+The Coral Cloud Resorts upgrade team
+</messaging:plainTextEmailBody>
+</messaging:emailTemplate>
