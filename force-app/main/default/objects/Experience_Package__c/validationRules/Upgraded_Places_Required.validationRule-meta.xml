@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Upgraded_Places_Required</fullName>
+    <active>true</active>
+    <description>An Upgraded package must state how many upgraded places each session has (zero or more, counted in guests). Standard packages are not checked.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Tier__c, &quot;Upgraded&quot;),
+    OR(
+        ISBLANK(Upgraded_Places_Per_Session__c),
+        Upgraded_Places_Per_Session__c &lt; 0
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Upgraded_Places_Per_Session__c</errorDisplayField>
+    <errorMessage>An Upgraded package needs the number of upgraded places per session, and it cannot be negative.</errorMessage>
+</ValidationRule>

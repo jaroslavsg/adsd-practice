@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Price_Per_Guest_Not_Negative</fullName>
+    <active>true</active>
+    <description>Refuses a package with a negative price per guest. A blank price is refused by the required field, not by this rule.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Price_Per_Guest__c)),
+    Price_Per_Guest__c &lt; 0
+)</errorConditionFormula>
+    <errorDisplayField>Price_Per_Guest__c</errorDisplayField>
+    <errorMessage>The price per guest cannot be negative.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <customErrors>
+        <description>Stops the save and names the tier that already has an active package.</description>
+        <name>Refuse_Second_Active_Package</name>
+        <label>Refuse Second Active Package</label>
+        <locationX>176</locationX>
+        <locationY>395</locationY>
+        <customErrorMessages>
+            <errorMessage>{!ErrorMessageText}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>Checks whether another active package of the same Experience and tier was found.</description>
+        <name>Another_Active_Package_Found</name>
+        <label>Another Active Package Found</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>None Found</defaultConnectorLabel>
+        <rules>
+            <name>Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>OtherActivePackage</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Refuse_Second_Active_Package</targetReference>
+            </connector>
+            <label>Found</label>
+        </rules>
+    </decisions>
+    <description>Allows one active package per tier for each Experience. Entry condition: the package is active and is new, or its Experience, Tier or Active flag changed. Finds another active package of the same Experience and tier and refuses the save with a Custom Error naming the tier. Known limit: two active packages of one tier inserted in the same save are not caught.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Error text naming the tier.</description>
+        <name>ErrorMessageText</name>
+        <dataType>String</dataType>
+        <expression>&quot;This Experience already has an active &quot; &amp; TEXT({!$Record.Tier__c}) &amp; &quot; package.&quot;</expression>
+    </formulas>
+    <interviewLabel>Experience Package Before Save Check Active Tier {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Experience Package Before Save Check Active Tier</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Finds one other active package with the same Experience and tier.</description>
+        <name>Get_Other_Active_Package</name>
+        <label>Get Other Active Package</label>
+        <locationX>176</locationX>
+        <locationY>179</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Another_Active_Package_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Experience__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Experience__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Tier__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Tier__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Is_Active__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Experience_Package__c</object>
+        <outputReference>OtherActivePackage</outputReference>
+        <queriedFields>Id</queriedFields>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Other_Active_Package</targetReference>
+        </connector>
+        <filterFormula>AND(
+    {!$Record.Is_Active__c},
+    OR(
+        ISNEW(),
+        ISCHANGED({!$Record.Experience__c}),
+        ISCHANGED({!$Record.Tier__c}),
+        ISCHANGED({!$Record.Is_Active__c})
+    )
+)</filterFormula>
+        <object>Experience_Package__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>The other active package found, if any.</description>
+        <name>OtherActivePackage</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Experience_Package__c</objectType>
+    </variables>
+</Flow>
