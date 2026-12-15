@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Package_Tier__c</fullName>
+    <description>Tier of the booking package: Standard when it has none.</description>
+    <externalId>false</externalId>
+    <formula>IF(ISBLANK(Package__c), "Standard", TEXT(Package__r.Tier__c))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Package Tier</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+</CustomField>

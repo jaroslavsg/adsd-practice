@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Current_Package__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>The booking's package, or the Experience's active Standard package when the booking has none.</description>
+    <label>Current Package</label>
+    <referenceTo>Experience_Package__c</referenceTo>
+    <relationshipLabel>Requests (Current Package)</relationshipLabel>
+    <relationshipName>Current_Package_Requests</relationshipName>
+    <type>Lookup</type>
+</CustomField>

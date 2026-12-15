@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Upgraded_Guests__c</fullName>
+    <description>Guests on bookings of this session whose upgrade is completed (Is Upgraded checked).</description>
+    <label>Upgraded Guests</label>
+    <summarizedField>Booking__c.Number_of_Guests__c</summarizedField>
+    <summaryFilterItems>
+        <field>Booking__c.Is_Upgraded__c</field>
+        <operation>equals</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Booking__c.Session__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

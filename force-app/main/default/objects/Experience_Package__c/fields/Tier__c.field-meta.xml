@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tier__c</fullName>
+    <description>Package tier: Standard or Upgraded. An Experience has at most one active package per tier.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Standard is the base package; Upgraded is the paid upgrade.</inlineHelpText>
+    <label>Tier</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Standard</fullName><default>false</default><label>Standard</label></value>
+            <value><fullName>Upgraded</fullName><default>false</default><label>Upgraded</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

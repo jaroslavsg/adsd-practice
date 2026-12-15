@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Decline_Reason__c</fullName>
+    <description>Why the request was declined; "Quote expired" when declined by expiry.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Required when declining. Say why the request was declined.</inlineHelpText>
+    <label>Decline Reason</label>
+    <length>2000</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>6</visibleLines>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Booking__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>The booking being upgraded. Required; a booking with upgrade requests cannot be deleted.</description>
+    <inlineHelpText>The booking to upgrade.</inlineHelpText>
+    <label>Booking</label>
+    <referenceTo>Booking__c</referenceTo>
+    <relationshipLabel>Upgrade Requests</relationshipLabel>
+    <relationshipName>Booking_Upgrade_Requests</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

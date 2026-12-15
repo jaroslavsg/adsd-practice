@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Guest__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The booking's Contact, set when the request is created.</description>
+    <label>Guest</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Booking Upgrade Requests</relationshipLabel>
+    <relationshipName>Booking_Upgrade_Requests</relationshipName>
+    <type>Lookup</type>
+</CustomField>
