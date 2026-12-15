@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requested_Package_Matches_Booking</fullName>
+    <active>true</active>
+    <description>The requested package must be an active Upgraded package of the booking's own Experience. Checked on new requests only, so later status changes are not blocked by a package deactivated afterwards.</description>
+    <errorConditionFormula>AND(
+  ISNEW(),
+  OR(
+    Requested_Package__r.Experience__c &lt;&gt; Booking__r.Session__r.Experience__c,
+    TEXT(Requested_Package__r.Tier__c) &lt;&gt; &quot;Upgraded&quot;,
+    NOT(Requested_Package__r.Is_Active__c)
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Requested_Package__c</errorDisplayField>
+    <errorMessage>Choose an active Upgraded package of the booking's own Experience.</errorMessage>
+</ValidationRule>

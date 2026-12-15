@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Booking_And_Package_Locked</fullName>
+    <active>true</active>
+    <description>The booking and the requested package cannot change after the request is created. To ask for another package, decline the request and create a new one.</description>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  OR(ISCHANGED(Booking__c), ISCHANGED(Requested_Package__c))
+)</errorConditionFormula>
+    <errorMessage>The booking and the requested package cannot be changed after the request is created. Create a new request instead.</errorMessage>
+</ValidationRule>
