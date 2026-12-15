@@ -7,16 +7,18 @@
 public with sharing class BookingUpgradeRequestTriggerHandler {
 
     /**
-     * Before insert: refuses requests for bookings that are not eligible for an upgrade.
+     * Before insert: refuses requests for bookings that are not eligible for an upgrade, then
+     * requests whose session has too few upgraded places left for the booking's guests.
      * @param newRequests Trigger.new
      */
     public void beforeInsert(List<Booking_Upgrade_Request__c> newRequests) {
         List<Booking_Upgrade_Request__c> eligibleRequests = BookingUpgradeEligibility.validateNewRequests(newRequests);
-        // Next checks on insert receive eligibleRequests.
+        BookingUpgradeAvailability.validateNewRequests(eligibleRequests);
     }
 
     /**
-     * Before update: re-checks the booking of requests whose status changes to Completed.
+     * Before update: re-checks requests whose status changes to Completed (booking canceled,
+     * then upgraded places left).
      * @param newRequests Trigger.new
      * @param oldRequestsById Trigger.oldMap
      */
@@ -26,7 +28,7 @@ public with sharing class BookingUpgradeRequestTriggerHandler {
             return;
         }
         List<Booking_Upgrade_Request__c> eligibleCompletions = BookingUpgradeEligibility.validateCompletions(completingRequests);
-        // Next checks on completion receive eligibleCompletions.
+        BookingUpgradeAvailability.validateCompletions(eligibleCompletions);
     }
 
     private static List<Booking_Upgrade_Request__c> getRequestsBecomingCompleted(
