@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>ADSD-24: plain-text email to the guest when the upgrade request is declined, by staff or by quote expiry. Sent by BookingUpgradeEmailAction.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Booking Upgrade Declined</name>
+    <style>none</style>
+    <subject>Your upgrade request has been declined</subject>
+    <type>visualforce</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

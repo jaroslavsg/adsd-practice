@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>ADSD-24: plain-text email to the guest when the upgrade request is completed. Sent by BookingUpgradeEmailAction.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Booking Upgrade Completed</name>
+    <style>none</style>
+    <subject>Your booking has been upgraded</subject>
+    <type>visualforce</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>
