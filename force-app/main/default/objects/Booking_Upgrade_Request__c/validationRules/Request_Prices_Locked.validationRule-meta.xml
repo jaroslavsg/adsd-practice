@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Request_Prices_Locked</fullName>
+    <active>true</active>
+    <description>The number of guests and the two prices per guest are copied when the request is created and cannot change afterwards, so the extra cost stays as quoted.</description>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  OR(
+    ISCHANGED(Number_of_Guests__c),
+    ISCHANGED(Current_Price_Per_Guest__c),
+    ISCHANGED(Upgraded_Price_Per_Guest__c)
+  )
+)</errorConditionFormula>
+    <errorMessage>The number of guests and the prices per guest cannot be changed after the request is created. Create a new request instead.</errorMessage>
+</ValidationRule>
