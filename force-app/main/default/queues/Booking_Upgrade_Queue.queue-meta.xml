@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <name>Booking_Upgrade_Queue</name>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <queueSobject>
+        <sobjectType>Booking_Upgrade_Request__c</sobjectType>
+    </queueSobject>
+</Queue>

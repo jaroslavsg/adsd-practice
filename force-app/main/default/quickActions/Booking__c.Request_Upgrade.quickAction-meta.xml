@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Starts the screen flow that records a guest's request to upgrade this booking to the Upgraded package.</description>
+    <flowDefinition>Booking_Screen_Request_Upgrade</flowDefinition>
+    <label>Request Upgrade</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>
